@@ -38,7 +38,7 @@ rules:
     resources: [ "volumeattachments", "volumeattachments/status" ]
     verbs: [ "get", "list", "watch", "update", "patch" ]
   - apiGroups: [ "storage.k8s.io" ]
-    resources: [ "storageclasses" ]
+    resources: [ "storageclasses", "volumeattributesclasses" ]
     verbs: [ "get", "list", "watch" ]
   - apiGroups: [ "snapshot.storage.k8s.io" ]
     resources: [ "volumesnapshots" ]
@@ -96,6 +96,7 @@ spec:
             - --csi-address=$(ADDRESS)
             - --timeout=60s
             - --v=5
+            - --extra-create-metadata=true
           env:
             - name: ADDRESS
               value: /var/lib/csi/sockets/pluginproxy/csi.sock
